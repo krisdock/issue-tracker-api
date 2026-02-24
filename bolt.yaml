@@ -1,10 +1,23 @@
 tools:
-  nodejs: {}
+  - nodejs: "24.13.0"
+
+dotenv:
+  - .env
+
 up:
-  - pnpm --version
+  - npm install -g pnpm
   - pnpm install
   - pnpm run build
-commands:
-  start: node dist/src/index.js
-  test: node --test dist/tests/index.test.js
-  migrate: node dist/scripts/migrate.js
+cmds:
+  start:
+    desc: "Start the API server"
+    steps:
+      - node dist/src/index.js
+  test:
+    desc: "Run the test suite"
+    steps:
+      - node --test dist/tests/index.test.js
+  migrate:
+    desc: "Run database migrations"
+    steps:
+      - node dist/scripts/migrate.js

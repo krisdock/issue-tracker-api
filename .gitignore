@@ -4,3 +4,6 @@ dist/
 *.js.map
 home/
 large_tool_results/
+.env
+.envrc
+conversation_history/

@@ -14,7 +14,8 @@ export function validateEnum(value: string, allowed: string[], fieldName: string
   return null;
 }
 
-export function validateUUID(value: string, fieldName: string): string | null {
+export function validateUUID(value: string | string[], fieldName: string): string | null {
+  if (Array.isArray(value)) value = value[0];
   const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if (!uuidRegex.test(value)) {
     return `Invalid UUID for '${fieldName}'`;
