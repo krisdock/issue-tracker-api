@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.pnpm-store/
+*.js.map
+home/
+large_tool_results/

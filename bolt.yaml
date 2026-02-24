@@ -1,0 +1,10 @@
+tools:
+  nodejs: {}
+up:
+  - pnpm --version
+  - pnpm install
+  - pnpm run build
+commands:
+  start: node dist/src/index.js
+  test: node --test dist/tests/index.test.js
+  migrate: node dist/scripts/migrate.js
