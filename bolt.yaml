@@ -1,0 +1,25 @@
+---
+# Bolt Configuration File
+# Created by Dutchie (https://github.com/GetDutchie/bolt)
+# Documentation at https://bolt-docs.dutchie.dev/
+
+# Tool versions to install, see options with 'bolt tools ls'
+tools:
+  - nodejs: "24.13.0"
+# Load environment variables from .env files
+dotenv: []
+# Setup commands to run during 'bolt up'
+up:
+  - npm install -g pnpm
+  - pnpm install
+  - pnpm run build
+# Custom commands, run like 'bolt dev'
+cmds:
+  start:
+    desc: "Start the Express server"
+    steps:
+      - node dist/index.js
+  test:
+    desc: "Run the test suite"
+    steps:
+      - pnpm run test
